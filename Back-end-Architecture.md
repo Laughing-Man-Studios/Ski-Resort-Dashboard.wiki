@@ -1,1 +1,1 @@
-# Back-end Architecture
+This page will discuss the technical details of the design decisions being made as well as the tools being used.
