@@ -22,8 +22,8 @@ I decided instead to keep all of the scraping logic and execution within the mai
 
 So, it turns out that the Standard Scala library has a simple get URL function that should suffice to make the API call. I'll just use the Scala REPL in my bash script to do that.
 
-#Controllers
+# Controllers
 There really are not that many endpoints coming into the server, only 3 that I think I need. One for the home page, one to serve the page showing resort data (the resorts and their data can be a dynamic route, so really only one endpoint needed in the controller), and the scraping endpoint. Since there are not that many, I have decided to go with a single controller that will handle all of them. The controller logic should be pretty simple overall. I am envisioning the homepage to have some basic statistics for each resort, and the data page for each resort to have a series of div elements with the data to display embedded in them. The scraper route will take a collection of scraper classes (one for each resort) and then execute the scraping on each and update the database with the data. This will make my controller logic quite simple.
 
-#Scrapers
+# Scrapers
 To make the scrapers as organized as possible, I am adding a separate folder in the app for them. I am envisioning them as each individual classes, that will extend a base trait that will do some reusable logic (like grabbing temp and wind data from www.snow-forcasting.com)
