@@ -10,12 +10,47 @@ Most of the application is going to be static content which won't warrant a lot 
 I plan on using Lit to make a navbar component for all pages to use and graph component that I can reuse on each resort page for individual pieces of data that I would like to visualise. For the navbar, I am thinking it will be a simple wrapper component that will take take in a list of `<ul><a></a></ul>` elements as children and have a toggle state that will control when to render the list based upon the component state. For the graph component, I am thinking it will be a wrapper around an SVG component that will take in data as JavaScript list via a prop on the element. The component will consume the data passed (or fetched if an AJAX call) and then render a graph of the data to the SVG element. 
 
 ## TypeScript
+I will be writing all of my Lit components in TypeScript. The added type safety it provides is pretty nice and shouldn't add much overhead. Not sure exactly what the build will look like, but my hope is I can write my components in TypeScript, and the TypeScript library will compile them to ES6 javascript components that I can use.
 
 ## SCSS
+Just like TypeScript, I will be writing my CSS using SCSS. It adds a bit of extra functionality that will be useful when writing out some of the more complex designs like the graph. What I am not sure of is how both SCSS and TypeScript will work together inside of a Lit Component. That will have to be some research for the build.
 
 # Page Design and Implementation 
 
 ## Home Page
+Main components that need to be implemented on the home page:
+* Navbar - Lit Component
+* Title and Description - Server-Side HTML
+* Resort Cards - Server-Side HTML
+
+Mock HTML:
+`
+<body>
+  <NavBar>
+  <div #id="container">
+    <h1>Ski Resort Dashboard</h1>
+    <p>Description Text Here</P>
+    <ul>
+      <li class="resort-card">
+        <img src="http://arapahoeBasinLogo.com"/>
+        <p>24 Hour Snowfall: 2 inches</p>
+        <p>Base Depth: 23 inches</p>
+        <p>Temperature: 34 degrees</p>
+        <p>Wind Speed: 10 mph</p>
+        <p>Wind Direction: North</p>
+      </li>
+      <li class="resort-card>
+        <img src="http://arapahoeBasinLogo.com"/>
+        <p>24 Hour Snowfall: 2 inches</p>
+        <p>Base Depth: 23 inches</p>
+        <p>Temperature: 34 degrees</p>
+        <p>Wind Speed: 10 mph</p>
+        <p>Wind Direction: North</p>
+      </li>
+      ...
+  </div>
+</body>
+`
 
 ## Resort Pages
 
