@@ -23,33 +23,39 @@ Main components that need to be implemented on the home page:
 * Title and Description - Server-Side HTML
 * Resort Cards - Server-Side HTML
 
-Mock HTML:
-`<body>`
-  `<NavBar>`
-  `<div #id="container">`
-    `<h1>Ski Resort Dashboard</h1>`
-    `<p>Description Text Here</P>`
-    `<ul>`
-      `<li class="resort-card">`
-        `<img src="http://arapahoeBasinLogo.com"/>`
-        `<p>24 Hour Snowfall: 2 inches</p>`
-        `<p>Base Depth: 23 inches</p>`
-        `<p>Temperature: 34 degrees</p>`
-        `<p>Wind Speed: 10 mph</p>`
-        `<p>Wind Direction: North</p>`
-      `</li>`
-      `<li class="resort-card>`
-        `<img src="http://arapahoeBasinLogo.com"/>`
-        `<p>24 Hour Snowfall: 2 inches</p>`
-        `<p>Base Depth: 23 inches</p>`
-        `<p>Temperature: 34 degrees</p>`
-        `<p>Wind Speed: 10 mph</p>`
-        `<p>Wind Direction: North</p>`
-      `</li>`
-      `...`
-  `</div>`
-`</body>`
-
+Example HTML:
+```
+<body>
+  <nav-bar>
+   <a href="/Arapahoe-Basin">Arapahoe Basin</a>
+   <a href="/Breckenridge">Breckenridge</a>
+   <a href="/Beaver-Creek">Beaver Creek</a>
+   ...
+  </nav-bar>
+  <div #id="container">
+    <h1>Ski Resort Dashboard</h1>
+    <p>Description Text Here</P>
+    <ul>
+      <li class="resort-card">
+        <img src="http://arapahoeBasinLogo.com"/>
+        <p>24 Hour Snowfall: 2 inches</p>
+        <p>Base Depth: 23 inches</p>
+        <p>Temperature: 34 degrees</p>
+        <p>Wind Speed: 10 mph</p>
+        <p>Wind Direction: North</p>
+      </li>
+      <li class="resort-card>
+        <img src="http://arapahoeBasinLogo.com"/>
+        <p>24 Hour Snowfall: 2 inches</p>
+        <p>Base Depth: 23 inches</p>
+        <p>Temperature: 34 degrees</p>
+        <p>Wind Speed: 10 mph</p>
+        <p>Wind Direction: North</p>
+      </li>
+      ...
+  </div>
+</body>
+```
 
 ## Resort Pages
 
