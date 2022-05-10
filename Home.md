@@ -6,4 +6,16 @@ This wiki will act as a source of documentation for the project as well as a pla
 I will be using Git tags to version the project and mark releases. I will be using GitHub's release feature create releases and release notes. For now I plan to do manual release notes as I don't believe the changes will be large enough to warrant automated release notes. 
 
 ## Tagging Scheme
-I will be using semantic versioning as the main tagging scheme. 
+I will be using semantic versioning as the main tagging scheme. Since this is a web application and doesn't really adhere to the main criteria that [SemVer](https://semver.org/) requires, I will have somewhat of a custom versioning scheme for when to bump the different version types. 
+
+### Major Version
+This is for when a major feature is implemented. For the initial site, this will be when I complete the Home Page and Resort Page with all of the UI complete for both pages. In the future it might be when a brand new page is added to the site or a complete overall is done on one of the pages.
+
+### Minor Version
+This will be for major changes within a particular feature. For instance, either adding a new endpoint with completed functionality or adding a new design to a particular page in the UI. It won't necessarily change how anything behaves on the page or affect the overall user experience, but it is to denote major advances in the implementation of a large feature. I might go through a couple of minor version changes before bumping to a new major version.
+
+### Patch Version
+This will be bumped for run of the mill changes, whether its a bug fix or just adding minor implementation details.
+
+## Version Bumping implementation
+Ideally I would like to bump the patch version of the project anytime a new PR is merged in with the main branch. It would be great to be able to choose to bump the minor or major versions if I so desire when merging a PR. Not sure what tool I could use to that, maybe GitHub Actions?
