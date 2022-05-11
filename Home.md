@@ -19,3 +19,6 @@ This will be bumped for run of the mill changes, whether its a bug fix or just a
 
 ## Version Bumping implementation
 Ideally I would like to bump the patch version of the project anytime a new PR is merged in with the main branch. It would be great to be able to choose to bump the minor or major versions if I so desire when merging a PR. Not sure what tool I could use to that, maybe GitHub Actions?
+
+### [Semantic Release Github Action](https://github.com/marketplace/actions/action-for-semantic-release)
+So it looks like there is a Github Action for this which uses the Semantic Release library. 
