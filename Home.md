@@ -1,6 +1,6 @@
 Welcome to the Ski-Resort-Dashboard wiki!
 
-This wiki will act as a source of documentation for the project as well as a place to jot down my thoughts when I am building the application
+This wiki will act as a source of documentation for the project as well as a place to jot down my thoughts when I am building the application. Here I'll be recording the overall software development process as well as UI, front-end, and backend design and implementation.
 
 # Release Documentation
 I will be using Git tags to version the project and mark releases. I will be using GitHub's release feature create releases and release notes. For now I plan to do manual release notes as I don't believe the changes will be large enough to warrant automated release notes. 
