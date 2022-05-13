@@ -25,7 +25,7 @@ So it looks like there is a Github Action for this which uses the Semantic Relea
 [Here](https://github.com/semantic-release/semantic-release/blob/master/docs/usage/configuration.md#existing-version-tags) is a page for implementing semantic release within an existing project. Since Semantic Release uses git tags, I need to update my commit history with git tags as well. More documentation on that is [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging).
 
 ### Commit Message
-Semantic Release relies on particularly formatted commit messages in order to work. Below are some examples of what one would like for different version bumps.
+Semantic Release relies on particularly formatted commit messages in order to work. The commit message should have a header and a body. The header contains information to be used by Semantic Release and must be formatted accordingly. Below are some examples of what one would like for different version bumps.
 
 | Commit message                                                                                                                                                                                   | Release type               |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
@@ -33,4 +33,9 @@ Semantic Release relies on particularly formatted commit messages in order to wo
 | `feat(pencil): add 'graphiteWidth' option`                                                                                                                                                       | ~~Minor~~ Feature Release  |
 | `perf(pencil): remove graphiteWidth option`<br><br>`BREAKING CHANGE: The graphiteWidth option has been removed.`<br>`The default graphite width of 10mm is always used for performance reasons.` | ~~Major~~ Breaking Release <br /> (Note that the `BREAKING CHANGE: ` token must be in the footer of the commit) |
 
-More information on the commit message format can be found [here](https://github.com/angular/angular/blob/main/CONTRIBUTING.md#-commit-message-format). 
+More information on the commit message format can be found [here](https://github.com/angular/angular/blob/main/CONTRIBUTING.md#-commit-message-format). The 'pencil' in the parentheses represents the scope of the change. It's optional but I am thinking of using it to help categorize commits. I believe the following categories would work well for this field:
+* scraper - anything pertaining to the scraping of data, either the schedulers or the scrapers themeselves
+* data - changes to the DAO or and how we store data
+* pipeline - this would encompass the controllers and models used to transfer data around
+* display - any changes to the views or front-end code associated with them
+* infrastructure - anything involving the build and release cycle as well as heroku 
