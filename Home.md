@@ -22,4 +22,4 @@ Ideally I would like to bump the patch version of the project anytime a new PR i
 
 ### [Semantic Release Github Action](https://github.com/marketplace/actions/action-for-semantic-release)
 So it looks like there is a Github Action for this which uses the Semantic Release library. 
-[Here](https://github.com/semantic-release/semantic-release/blob/master/docs/usage/configuration.md#existing-version-tags) is a page for implementing semantic release within an existing project.
+[Here](https://github.com/semantic-release/semantic-release/blob/master/docs/usage/configuration.md#existing-version-tags) is a page for implementing semantic release within an existing project. Since Semantic Release uses git tags, I need to update my commit history with git tags as well. More documentation on that is [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging). 
