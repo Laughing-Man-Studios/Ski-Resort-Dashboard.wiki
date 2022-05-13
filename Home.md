@@ -22,4 +22,15 @@ Ideally I would like to bump the patch version of the project anytime a new PR i
 
 ### [Semantic Release Github Action](https://github.com/marketplace/actions/action-for-semantic-release)
 So it looks like there is a Github Action for this which uses the Semantic Release library. 
-[Here](https://github.com/semantic-release/semantic-release/blob/master/docs/usage/configuration.md#existing-version-tags) is a page for implementing semantic release within an existing project. Since Semantic Release uses git tags, I need to update my commit history with git tags as well. More documentation on that is [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging). 
+[Here](https://github.com/semantic-release/semantic-release/blob/master/docs/usage/configuration.md#existing-version-tags) is a page for implementing semantic release within an existing project. Since Semantic Release uses git tags, I need to update my commit history with git tags as well. More documentation on that is [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging).
+
+### Commit Message
+Semantic Release relies on particularly formatted commit messages in order to work. Below are some examples of what one would like for different version bumps.
+
+| Commit message                                                                                                                                                                                   | Release type               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| `fix(pencil): stop graphite breaking when too much pressure applied`                                                                                                                             | ~~Patch~~ Fix Release      |
+| `feat(pencil): add 'graphiteWidth' option`                                                                                                                                                       | ~~Minor~~ Feature Release  |
+| `perf(pencil): remove graphiteWidth option`<br><br>`BREAKING CHANGE: The graphiteWidth option has been removed.`<br>`The default graphite width of 10mm is always used for performance reasons.` | ~~Major~~ Breaking Release <br /> (Note that the `BREAKING CHANGE: ` token must be in the footer of the commit) |
+
+More information on the commit message format can be found [here](https://github.com/angular/angular/blob/main/CONTRIBUTING.md#-commit-message-format). 
