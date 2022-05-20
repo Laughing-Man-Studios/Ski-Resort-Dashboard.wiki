@@ -63,3 +63,9 @@ Example HTML:
 Alternatives to this approach would be to not have a prop on the element, and instead fetch the data using an AJAX call to the API. I am thinking that I may want to constrain what data I am presenting on the page based on periods of time e.g. Year, Month, etc. In order to do that, I will either have to add a query parameter to the resort page route that passes the time period for the data, or do the same with an AJAX call (could add it as part of the body of the call if it is a POST or a PUT). Advantage to first option is the API will have one less endpoint (less complication/added code). Disadvantage of the first option is that the page will have to be refreshed every-time the time period has changed. 
  
 # Build Design and Implementation
+In order to get Lit and SCSS to compile and be useable in my project, I am first going to need have those installed on my machine and have SBT run their commands to compile files correctly. This means Node.js and npm will both have to be installed as well. For my local use, I will probably just install nvm to manage my npm versions (I'm guessing I already have that from previous projects). In order to get Node.js and nvm on my heroku env is a different story.
+
+## Node.js and nvm
+## TypeScript
+## SCSS
+## Heroku
