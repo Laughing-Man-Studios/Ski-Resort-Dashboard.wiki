@@ -66,6 +66,37 @@ Alternatives to this approach would be to not have a prop on the element, and in
 In order to get Lit and SCSS to compile and be useable in my project, I am first going to need have those installed on my machine and have SBT run their commands to compile files correctly. This means Node.js and npm will both have to be installed as well. For my local use, I will probably just install nvm to manage my npm versions (I'm guessing I already have that from previous projects). In order to get Node.js and nvm on my heroku env is a different story.
 
 ## Node.js and nvm
+Did a little snooping around using `heroku run` commands to execute some basic linux commands on the heroku environment. Unfortunately the enviornment does not come with Node.js install already like curl was. Going to need to figure out how to install that in the environment so I can pull in TypeScript and SCSS npm packages and run them with a deploy. Not sure if the npm packages will be installed on every deploy (I am assuming so because they will need to update on version changes in `package.json`.
+
+After a little refresher about buildpacks, which is the set of instructions that heroku uses to build a particular application based on the language the application is being built in, I found [this](https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app)reference page. It refers how to set up multiple buildpacks for a single application, which is exactly what I am looking for. I need one buildpack to run the Scala build for the main application, and another to run the Node.js commands to compile the static assets for the frontend.
+
+(Update) So it turns out that their are sbt plugins for both TypeScript and SASS. It also turns out that the version of the play framework  I am using comes with the sbt-web plugin which in turn uses the sbt-js-engine plugin. This can actually run JavaScript out of the box and I may not have to do anything with multiple buildpacks. I believe that using the below plugins will allow me to compile TypeScript and SCSS assets without ever needing to install Node.js
 ## TypeScript
+To use TypeScript, I will have to use the TypeScript npm package in my project. I'll add TypeScript as a dependency to my `package.json`
 ## SCSS
+To use SCSS, I will be using [this](https://github.com/irundaia/sbt-sassify) sbt plugin to build my stylesheets. It looks like it is configurable directly in the `build.sbt` file, which means I won't have to do anything with a `package.json'. For a file structure for the assets, i was thinking it would look something like:
+```
+root
+└ assets
+  └ stylesheets
+    └ main.scss
+    └ utils
+      └ _reset.scss
+      └ _layout.scss
+```
+
+In my `plugins.sbt` file, I would add the following line:
+```
+addSbtPlugin("io.github.irundaia" % "sbt-sassify" % "1.5.2")
+```
+and in my `build.sbt` file, I would add:
+```
+import org.irundaia.sbt.sass._
+
+SassKeys.generateSourceMaps := false
+
+SassKeys.syntaxDetection := ForceScss
+
+SassKeys.assetRootURL := "/front-end"
+```
 ## Heroku
