@@ -72,7 +72,7 @@ After a little refresher about buildpacks, which is the set of instructions that
 
 (Update) So it turns out that their are sbt plugins for both TypeScript and SASS. It also turns out that the version of the play framework  I am using comes with the sbt-web plugin which in turn uses the sbt-js-engine plugin. This can actually run JavaScript out of the box and I may not have to do anything with multiple buildpacks. I believe that using the below plugins will allow me to compile TypeScript and SCSS assets without ever needing to install Node.js
 ## TypeScript
-To use TypeScript, I will have to use the TypeScript npm package in my project. I'll add TypeScript as a dependency to my `package.json`
+To use TypeScript, I will be using [this]() sbt plugin to build by JavaScript components from TypeScript.
 ## SCSS
 To use SCSS, I will be using [this](https://github.com/irundaia/sbt-sassify) sbt plugin to build my stylesheets. It looks like it is configurable directly in the `build.sbt` file, which means I won't have to do anything with a `package.json'. For a file structure for the assets, i was thinking it would look something like:
 ```
