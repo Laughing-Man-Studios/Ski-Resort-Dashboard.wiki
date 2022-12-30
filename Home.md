@@ -38,4 +38,5 @@ More information on the commit message format can be found [here](https://github
 * data - changes to the DAO or and how we store data
 * pipeline - this would encompass the controllers and models used to transfer data around
 * display - any changes to the views or front-end code associated with them
-* infrastructure - anything involving the build and release cycle as well as heroku 
+* Infrastructure - anything involving the build and release cycle as well as deploying to production
+
