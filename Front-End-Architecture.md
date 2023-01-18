@@ -9,11 +9,16 @@ Most of the application is going to be static content which won't warrant a lot 
 ## Lit
 I plan on using Lit to make a navbar component for all pages to use and graph component that I can reuse on each resort page for individual pieces of data that I would like to visualise. For the navbar, I am thinking it will be a simple wrapper component that will take take in a list of `<ul><a></a></ul>` elements as children and have a toggle state that will control when to render the list based upon the component state. For the graph component, I am thinking it will be a wrapper around an SVG component that will take in data as JavaScript list via a prop on the element. The component will consume the data passed (or fetched if an AJAX call) and then render a graph of the data to the SVG element. 
 
-## TypeScript
-I will be writing all of my Lit components in TypeScript. The added type safety it provides is pretty nice and shouldn't add much overhead. Not sure exactly what the build will look like, but my hope is I can write my components in TypeScript, and the TypeScript library will compile them to ES6 javascript components that I can use.
+## ~TypeScript~ JavaScript
+~I will be writing all of my Lit components in TypeScript. The added type safety it provides is pretty nice and shouldn't add much overhead. Not sure exactly what the build will look like, but my hope is I can write my components in TypeScript, and the TypeScript library will compile them to ES6 javascript components that I can use.~
 
-## SCSS
-Just like TypeScript, I will be writing my CSS using SCSS. It adds a bit of extra functionality that will be useful when writing out some of the more complex designs like the graph. What I am not sure of is how both SCSS and TypeScript will work together inside of a Lit Component. That will have to be some research for the build.
+I have decided to use plain old ES6 JavaScript instead of TypeScript. The support from Scala and the PlayFramework for an in project front-end build is not very good, and to make it work was taking a lot of effort and some wacky hacky stuff added to the PlayFramework build. Instead I have decided to just write the JavaScript components I want in the public folder of the PlayFramework, and add the Lit Framework to the main page via a CDN. My front-end code was never going to be very big and most of the heavy lifting will be done by the Twirl Templating engine, so I think this is the best solution.
+
+
+## ~SCSS~ CSS
+~Just like TypeScript, I will be writing my CSS using SCSS. It adds a bit of extra functionality that will be useful when writing out some of the more complex designs like the graph. What I am not sure of is how both SCSS and TypeScript will work together inside of a Lit Component. That will have to be some research for the build.~
+
+Just like TypeScript above, I am ditching SCSS for regular CSS due to the complications of a local in project front-end build. It was too much effort and hacky to make it worth it.
 
 # Page Design and Implementation 
 
@@ -70,7 +75,8 @@ Did a little snooping around using `heroku run` commands to execute some basic l
 
 After a little refresher about buildpacks, which is the set of instructions that heroku uses to build a particular application based on the language the application is being built in, I found [this](https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app)reference page. It refers how to set up multiple buildpacks for a single application, which is exactly what I am looking for. I need one buildpack to run the Scala build for the main application, and another to run the Node.js commands to compile the static assets for the frontend.
 
-(Update) So it turns out that their are sbt plugins for both TypeScript and SASS. It also turns out that the version of the play framework  I am using comes with the sbt-web plugin which in turn uses the sbt-js-engine plugin. This can actually run JavaScript out of the box and I may not have to do anything with multiple buildpacks. I believe that using the below plugins will allow me to compile TypeScript and SCSS assets without ever needing to install Node.js
+(Update) So it turns out that their are sbt plugins for both TypeScript and SASS. It also turns out that the version of the play framework  I am using comes with the sbt-web plugin which in turn uses the sbt-js-engine plugin. This can actually run JavaScript out of the box and I may not have to do anything with multiple buildpacks. I believe that using the below plugins will allow me to compile TypeScript and SCSS assets without ever needing to install Node.js.
+(Update - 1/18/2023) After looking more into the sbt plugins, I have decided to ditch those. They haven't been maintained in quite some time, which means support for them probably isn't the best. Instead I think I am going to go with a JavaScript approach and use a CDN link for the Lit framework. I won't have as much infrastructure support, but because the dynamic parts of the front-end are pretty minimal, I think it will be just fine without it. I have also decided to make the Graph component a reusable library component and have its artifact in the GitHub NPM registry. Not sure how I will bring it into the project though given I won't have an NPM build for it. Maybe a webjar?
 ## TypeScript
 To use TypeScript, I will be using [this]() sbt plugin to build by JavaScript components from TypeScript.
 ## SCSS
